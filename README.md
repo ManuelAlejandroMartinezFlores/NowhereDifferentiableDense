@@ -1,13 +1,5 @@
 # NowhereDifferentiableDense
 
-## GitHub configuration
+## Nowhere differentiable functions are dense in the space of continiuous functions on the real line.
 
-To set up your new GitHub repository, follow these steps:
-
-* Under your repository name, click **Settings**.
-* In the **Actions** section of the sidebar, click "General".
-* Check the box **Allow GitHub Actions to create and approve pull requests**.
-* Click the **Pages** section of the settings sidebar.
-* In the **Source** dropdown menu, select "GitHub Actions".
-
-After following the steps above, you can remove this section from the README file.
+It is known that smooth functions are dense in `C(ℝ, ℝ)`. Moreover, there is a continiuous nowhere differentiable function `W` in `ℝ`. The strategy is to approximate a continuous function by a smooth function and perturbate this by a small factor of `W`.
