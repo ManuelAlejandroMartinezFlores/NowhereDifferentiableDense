@@ -76,14 +76,12 @@ smooth functions with respect to the uniform metric.
 theorem dense_setOf_contDiff_nowhereDifferentiable (ε : ℝ) (hε : ε > 0) (f : C(ℝ, ℝ))
     {hf : ContDiff ℝ ∞ f} : ∃ g : C(ℝ, ℝ), (∀ x : ℝ, ¬ DifferentiableAt ℝ g x) ∧
     (∀ x, |f x - g x| < ε) := by
-    let G :=  f + (ε/40) • W
-    have : Continuous G := by
+    use ⟨f + (ε/40) • W, by
         apply Continuous.add
         · continuity
         · apply Continuous.const_smul
           · apply UniformContinuous.continuous
-            apply uniformContinuous_weierstrass (a:= 0.9) (by norm_num) 7
-    use ⟨G, this⟩
+            apply uniformContinuous_weierstrass (a:= 0.9) (by norm_num) 7⟩
     constructor
     · intro x
       apply not_differentiableAt_of_differentiableAt_add_not_differentiableAt
@@ -93,9 +91,10 @@ theorem dense_setOf_contDiff_nowhereDifferentiable (ε : ℝ) (hε : ε > 0) (f 
         · exact not_differentiableAt_weierstrass_seven x
     · intro x
       simp only [ContinuousMap.coe_mk, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
-        sub_add_cancel_left, abs_neg, abs_mul, G]
+        sub_add_cancel_left, abs_neg, abs_mul]
       nth_rw 2 [show ε = (ε/20) * 20 from by simp]
-      exact mul_lt_mul'' (by grind) (by linarith [abs_W_le_ten x]) (by simp) (by simp)
+      exact mul_lt_mul'' (by rw [abs_of_pos (by positivity)]; linarith)
+        (by linarith [abs_W_le_ten x]) (by simp) (by simp)
 
 /--
 For any compact set `K`, the set of smooth functions is dense in `C(K, ℝ)`
@@ -108,7 +107,7 @@ theorem dense_setOf_continuous_contDiff (K : Set ℝ) (hK : IsCompact K) (ε : �
     rw [mem_closure_iff_nhds_basis
     (nhds_basis_uniformity uniformity_basis_dist.compactConvergenceUniformity)] at h
     simp only [mem_ofPred_eq, dist_eq, SetRel.mem_ball, and_imp, Prod.forall] at h
-    obtain ⟨g, _⟩ := h K ε hK hε
+    obtain ⟨g, hgDiff, hg⟩ := h K ε hK hε
     use g
 
 /--
@@ -122,13 +121,20 @@ theorem dense_setOf_continuous_nowhereDifferentiable :
     simp only [mem_ofPred_eq, SetRel.mem_ball, and_imp, Prod.forall]
     intro K ε hK hε
     obtain ⟨G, hGdiff, hGK⟩ :=
-        dense_setOf_continuous_contDiff K (hK := hK) (ε/2) (hε := by linarith) f
+        dense_setOf_continuous_contDiff K (hK := hK) (ε/2) (by positivity) f
     obtain ⟨g, hgdiff, hg⟩ :=
-        dense_setOf_contDiff_nowhereDifferentiable (ε/2) (hε := by linarith) G (hf := hGdiff)
+        dense_setOf_contDiff_nowhereDifferentiable (ε/2) (by positivity) G (hf := hGdiff)
     use g
     simp only [hgdiff, not_false_eq_true, implies_true, dist_eq, true_and]
     intro x hxK
-    grind
+    calc
+      |g x - f x| = |(g x - G x) + (G x - f x)| := by ring_nf
+      _ ≤ |g x - G x| + |G x - f x| := abs_add_le _ _
+      _ < ε / 2 + ε / 2 := by
+            refine add_lt_add ?_ ?_
+            · rw [abs_sub_comm]; exact hg x
+            · exact hGK x hxK
+      _ = ε := by ring
 
 
 end NowhereDifferentiableDense
