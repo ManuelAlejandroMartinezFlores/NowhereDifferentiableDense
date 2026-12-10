@@ -18,7 +18,7 @@ The formal proof leverages two existing results in Lean's **Mathlib**:
 
 1. **Concrete Nowhere Differentiable Function:** Mathlib provides a bounded, continuous, nowhere differentiable Weierstrass-type function:
 ```math
-W(x) = \sum_n (0.9)^n \cos(7^n \pi x).
+W(x) = \sum_{n \in \mathbb{N}_0} (0.9)^n \cos(7^n \pi x).
 ```
 2. **Density of Smooth Functions:** The space of smooth functions $`C^\infty(\mathbb{R}, \mathbb{R})`$ is dense in $`C(\mathbb{R}, \mathbb{R})`$.
 
@@ -27,25 +27,25 @@ W(x) = \sum_n (0.9)^n \cos(7^n \pi x).
 Given any continuous function $`f \in C(\mathbb{R}, \mathbb{R})`$, a compact set $`K \subset \mathbb{R}`$, and $`\varepsilon > 0`$:
 
 1. Choose a smooth function $`g \in C^\infty(\mathbb{R}, \mathbb{R})`$ such that:
-   ```math
-   \sup_K |f - g| < \varepsilon.
-   ```
+```math
+\sup_K |f - g| < \varepsilon.
+```
 2. Define $`h := g + \varepsilon W`$. Since $`g`$ is smooth and $`W`$ is nowhere differentiable, their sum $`h`$ is also nowhere differentiable.
 3. Bound the uniform distance on $`K`$ using the triangle inequality:
-   ```math
+```math
    \sup_K |f - h| \le \sup_K |f - g| + \varepsilon \sup_K |W| \le \left(1 + \sup_K |W|\right)\varepsilon.
-   ```
+```
 
 
 
 ## Formalization Details
 
-* **Completeness:** The formalization contains no `sorry`s or unfinished proofs.
-* **Explicit Proofs:** All initial `grind` tactic calls were replaced with explicit `rw` or `calc` blocks for clarity and stability.
-* **Key Tactics:** The `continuity` and `positivity` tactics proved particularly useful throughout the formalization.
-* **Explicit Bounds:** Keeping constants in the inequality bounds explicit simplified the algebraic manipulations.
-* **Proof by Contradiction:** Because "nowhere differentiable" is expressed as a negation, proofs by contradiction were used effectively to establish that $`g + \varepsilon W`$ retains nowhere differentiability.
-* **Adaptation of Existing Code:** Most formalization techniques were adapted directly from Mathlib's `ContinuousMap.dense_setOf_contDiff` implementation and its nowhere-differentiable counterexample source.
+* The formalization contains no `sorry`s or unfinished proofs.
+*  All initial `grind` tactic calls were replaced with explicit `rw` or `calc` blocks for clarity and stability.
+*  The `continuity` and `positivity` tactics proved particularly useful throughout the formalization.
+*  Keeping constants in the inequality bounds explicit simplified the algebraic manipulations.
+*  Because "nowhere differentiable" is expressed as a negation, proofs by contradiction were used effectively to establish that $`g + \varepsilon W`$ retains nowhere differentiability.
+*  Most formalization techniques were adapted directly from Mathlib's `ContinuousMap.dense_setOf_contDiff` implementation and its nowhere-differentiable counterexample source.
 
 
 ## References
