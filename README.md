@@ -6,7 +6,7 @@
 This project formalizes the theorem that the set of nowhere differentiable functions,
 
 ```math
-\\{ f \in C(\mathbb{R}, \mathbb{R}) : f \text{ is nowhere differentiable} \\},
+\{ f \in C(\mathbb{R}, \mathbb{R}) : f \text{ is nowhere differentiable} \},
 ```
 
 is dense in the space of real-valued continuous functions on the real line, $`C(\mathbb{R}, \mathbb{R})`$, equipped with the compact uniform convergence topology.
