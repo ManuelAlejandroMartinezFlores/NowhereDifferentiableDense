@@ -17,9 +17,9 @@ is dense in the space of real-valued continuous functions on the real line, $`C(
 The formal proof leverages two existing results in Lean's **Mathlib**:
 
 1. **Concrete Nowhere Differentiable Function:** Mathlib provides a bounded, continuous, nowhere differentiable Weierstrass-type function:
-   ```math
-   W(x) = \Sigma_{n \in \mathbb{N}_0} (0.9)^n \cos(7^n \pi x).
-   ```
+```math
+W(x) = \sum_n (0.9)^n \cos(7^n \pi x).
+```
 2. **Density of Smooth Functions:** The space of smooth functions $`C^\infty(\mathbb{R}, \mathbb{R})`$ is dense in $`C(\mathbb{R}, \mathbb{R})`$.
 
 ### Construction
